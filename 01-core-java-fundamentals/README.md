@@ -1,16 +1,18 @@
 # Core Java Fundamentals
 
-Java platform, program structure, variables, types, operators, control flow, loops, arrays, methods, and console input.
+The first stage establishes the language and platform basics. Complete these chapters before moving into object-oriented design.
 
-## Chapter organisation
-Each topic folder will contain:
-- `theory.md` — detailed explanations, syntax, and examples.
-- `internal-working.md` — runtime behaviour and implementation details.
-- `examples/` — complete runnable Java programs with Javadoc.
-- `diagrams/` — explanatory diagrams where useful.
-- `questions/` — beginner, intermediate, advanced, output-based, and scenario-based questions.
-- `questions/answers-and-explanations.md` — detailed answers, kept separate from questions.
-- `exercises/` — guided and independent coding practice.
-- `interview-preparation.md` — interview-ready explanations.
+## Chapters
 
-Use [the chapter template](../docs/CHAPTER-TEMPLATE.md) as the documentation standard.
+1. [Java Platform and Program Execution](01-java-platform/README.md)
+   - JDK, JVM, compiler, bytecode, class-file lifecycle
+   - Four animated execution flows and static Mermaid diagrams
+   - 50 questions, 50 interview-ready answers, eight exercises and reference solutions
+
+## Recommended order
+
+Study the theory, inspect internal workings, run all examples, attempt question sets, practise spoken answers, then complete the exercises.
+
+## Completion rule
+
+Do not proceed to Object-Oriented Programming until the Java Platform chapter assessment is passed and you can explain source-to-execution, class lifecycle, and JIT compilation without notes.
