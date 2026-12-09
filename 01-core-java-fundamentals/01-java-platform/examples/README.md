@@ -17,6 +17,10 @@ jshell --version
 javap --version
 ```
 
+## Interactive visual companion
+
+Before or after the code labs, explore the [Java Platform Playground](../simulations/java-platform-playground.html). Its four simulations model compilation, class lifecycle, interpreter/JIT execution, and command-line argument handling. They are conceptual aids rather than JVM instrumentation.
+
 ## Example sequence
 
 | # | Lab | What it teaches |
