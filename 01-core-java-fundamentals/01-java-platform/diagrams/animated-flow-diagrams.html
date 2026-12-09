@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Animated explanations of Java source compilation, JVM class lifecycle, runtime execution and Java development tools.">
+<title>Chapter 1 — Animated Java Execution Flows</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172033;
+    --muted: #5d6b82;
+    --line: #cbd5e1;
+    --surface: #ffffff;
+    --canvas: #f3f6fb;
+    --blue: #2563eb;
+    --cyan: #0891b2;
+    --violet: #7c3aed;
+    --green: #15803d;
+    --amber: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 18px 56px;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  main { width: min(1120px, 100%); margin: 0 auto; }
+  header { margin-bottom: 28px; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.12; margin: 0 0 12px; }
+  h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 10px; }
+  h3 { font-size: 1.03rem; margin: 0 0 6px; }
+  p { margin: 8px 0 12px; }
+  .lead { color: var(--muted); max-width: 850px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 26px; }
+  button {
+    border: 0; border-radius: 9px; padding: 10px 15px;
+    color: white; background: var(--blue); font: inherit; font-weight: 650; cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+  .hint { color: var(--muted); font-size: .9rem; }
+  .panel {
+    background: var(--surface); border: 1px solid #dce4ef; border-radius: 16px;
+    padding: clamp(16px, 3vw, 26px); margin: 20px 0; box-shadow: 0 8px 28px rgb(15 23 42 / 5%);
+  }
+  .tag { display: inline-block; border-radius: 999px; background: #eaf0ff; color: #1d4ed8; padding: 3px 9px; font-size: .76rem; font-weight: 700; margin-bottom: 8px; }
+  .flow {
+    display: flex; align-items: stretch; justify-content: center; gap: 8px;
+    margin: 18px 0 16px; flex-wrap: nowrap;
+  }
+  .step {
+    --i: 0;
+    flex: 1 1 0; min-width: 0; min-height: 108px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 12px 9px; border: 2px solid var(--line);
+    border-radius: 12px; background: white;
+    animation: pulse 12s linear infinite;
+    animation-delay: calc(var(--i) * 2.4s);
+  }
+  .step strong { display: block; font-size: .96rem; line-height: 1.25; }
+  .step small { display: block; color: var(--muted); font-size: .78rem; margin-top: 6px; line-height: 1.35; }
+  .step.blue { border-color: #93c5fd; }
+  .step.cyan { border-color: #67e8f9; }
+  .step.violet { border-color: #c4b5fd; }
+  .step.green { border-color: #86efac; }
+  .step.amber { border-color: #fcd34d; }
+  .arrow {
+    display: flex; align-items: center; justify-content: center; flex: 0 0 28px;
+    color: var(--muted); font-size: 1.4rem; font-weight: 800; overflow: visible;
+  }
+  .arrow span { display: inline-block; animation: arrowTravel 1.8s ease-in-out infinite; }
+  .subflow {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    margin: 12px 0 4px; padding: 12px; border-radius: 12px; background: #f5f7fb;
+  }
+  .subflow div { padding: 10px; border: 1px dashed #94a3b8; border-radius: 9px; text-align: center; font-size: .88rem; }
+  .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .branch > div { padding: 14px; border-radius: 12px; border: 1px solid #dbe3ef; background: #f8fafc; }
+  .branch .cold { border-left: 4px solid var(--cyan); }
+  .branch .hot { border-left: 4px solid var(--violet); }
+  .explain { border-top: 1px solid #e2e8f0; margin-top: 18px; padding-top: 15px; }
+  .explain ol { margin: 8px 0 0; padding-left: 22px; }
+  .explain li { margin: 5px 0; }
+  .callout { padding: 11px 13px; border-left: 4px solid var(--amber); border-radius: 7px; background: #fffbeb; margin-top: 14px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: .82rem; margin-top: 10px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+  code { background: #eef2f7; border-radius: 5px; padding: 2px 5px; font-size: .91em; }
+  footer { color: var(--muted); font-size: .87rem; margin-top: 26px; }
+  @keyframes pulse {
+    0%, 6% { transform: translateY(-3px); box-shadow: 0 0 0 4px rgb(37 99 235 / 12%); background: #eff6ff; }
+    7%, 100% { transform: translateY(0); box-shadow: none; background: white; }
+  }
+  @keyframes arrowTravel {
+    0%, 100% { transform: translateX(-3px); opacity: .55; }
+    50% { transform: translateX(3px); opacity: 1; }
+  }
+  @media (max-width: 760px) {
+    .flow { flex-direction: column; align-items: stretch; }
+    .step { min-height: 76px; }
+    .arrow { flex-basis: 20px; transform: rotate(90deg); }
+    .subflow { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span class="tag">JAVA ENGINEERING LAB · CHAPTER 1</span>
+  <h1>How a Java Program Becomes an Executing Application</h1>
+  <p class="lead">Four animated flow diagrams explain the Java toolchain, the JVM class lifecycle, runtime execution, and the difference between development tools and runtime components. Each node highlights in sequence. Use the replay button to watch the flows again.</p>
+  <div class="toolbar">
+    <button type="button" id="replay">Replay all animations</button>
+    <span class="hint">Animations repeat automatically. Reduced-motion preferences are respected.</span>
+  </div>
+</header>
+
+<section class="panel" aria-labelledby="flow1-title">
+  <span class="tag">FLOW 1</span>
+  <h2 id="flow1-title">Source code → running program</h2>
+  <p>This is the main lifecycle to remember when explaining Java compilation in an interview.</p>
+  <div class="flow" aria-label="Java source flows through compiler, class file, JVM loading and execution">
+    <div class="step blue" style="--i:0"><strong>1. Main.java</strong><small>Human-readable source code</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step cyan" style="--i:1"><strong>2. javac</strong><small>Parses, checks and compiles</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step violet" style="--i:2"><strong>3. Main.class</strong><small>Class-file format / bytecode</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step amber" style="--i:3"><strong>4. JVM</strong><small>Loads, links and initializes</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step green" style="--i:4"><strong>5. Execution</strong><small>Program runs on the host</small></div>
+  </div>
+  <div class="explain">
+    <h3>What each stage means</h3>
+    <ol>
+      <li><strong>Source:</strong> You write Java code in a file such as <code>Main.java</code>.</li>
+      <li><strong>Compiler:</strong> <code>javac Main.java</code> parses and checks the source. Compilation errors stop class-file generation.</li>
+      <li><strong>Class file:</strong> Successful compilation normally creates <code>Main.class</code>, which contains the JVM class-file structure and bytecode.</li>
+      <li><strong>JVM preparation:</strong> The runtime locates the class, verifies and links it, then performs initialization when required.</li>
+      <li><strong>Execution:</strong> The JVM executes the program. It may interpret bytecode and JIT-compile frequently executed code.</li>
+    </ol>
+    <div class="callout"><strong>Interview line:</strong> “The Java compiler normally produces class-file bytecode; the JVM loads and executes that bytecode on the target platform.”</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="flow2-title">
+  <span class="tag">FLOW 2</span>
+  <h2 id="flow2-title">JVM class lifecycle: loading → linking → initialization</h2>
+  <p>A class is not simply copied into memory and immediately executed. The JVM follows defined lifecycle phases.</p>
+  <div class="flow" aria-label="Class loading flows to linking, initialization and use">
+    <div class="step blue" style="--i:0"><strong>1. Loading</strong><small>Find class bytes and create runtime representation</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step cyan" style="--i:1"><strong>2. Linking</strong><small>Verification, preparation, resolution</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step violet" style="--i:2"><strong>3. Initialization</strong><small>Run static initializers</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step green" style="--i:3"><strong>4. Use</strong><small>Class is ready for active use</small></div>
+  </div>
+  <h3>Linking is made of three sub-phases</h3>
+  <div class="subflow" aria-label="Linking sub-phases">
+    <div><strong>Verification</strong><br>Check class-file and bytecode constraints.</div>
+    <div><strong>Preparation</strong><br>Create static fields and assign default values.</div>
+    <div><strong>Resolution</strong><br>Resolve symbolic references; may be lazy.</div>
+  </div>
+  <div class="explain">
+    <h3>Important explanation</h3>
+    <ol>
+      <li><strong>Loading:</strong> A class loader locates class bytes and creates the JVM's runtime representation of the class.</li>
+      <li><strong>Verification:</strong> The JVM checks structural correctness and bytecode constraints.</li>
+      <li><strong>Preparation:</strong> Static fields receive default values. Explicit static field initializers have not run yet.</li>
+      <li><strong>Resolution:</strong> Symbolic references are connected to the runtime entities they refer to. Some resolution may happen lazily.</li>
+      <li><strong>Initialization:</strong> Static field initializers and static initializer blocks execute in the specified order. A superclass is initialized before its subclass.</li>
+    </ol>
+    <div class="callout"><strong>Common interview trap:</strong> Do not say explicit static initializers run during preparation. Preparation assigns default values; initialization executes the explicit static initialization code.</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="flow3-title">
+  <span class="tag">FLOW 3</span>
+  <h2 id="flow3-title">How the JVM executes bytecode: interpreter and JIT</h2>
+  <p>JVM execution can combine interpretation and just-in-time compilation. It is not accurate to say that every bytecode instruction is always interpreted or that javac emits the final native executable.</p>
+  <div class="flow" aria-label="Bytecode enters JVM execution engine and is interpreted while runtime profiling identifies hot code for JIT compilation">
+    <div class="step violet" style="--i:0"><strong>1. Bytecode</strong><small>Methods in class files</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step blue" style="--i:1"><strong>2. JVM engine</strong><small>Begins executing methods</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step cyan" style="--i:2"><strong>3. Profiling</strong><small>Collects runtime behaviour</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step amber" style="--i:3"><strong>4. JIT compiler</strong><small>Optimizes hot code paths</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step green" style="--i:4"><strong>5. Native code</strong><small>Runs on the CPU</small></div>
+  </div>
+  <div class="branch">
+    <div class="cold"><h3>Cold / infrequently used code</h3><p>May continue to execute through the interpreter. Spending compilation effort may not be worthwhile.</p></div>
+    <div class="hot"><h3>Hot / frequently used code</h3><p>Can be compiled and optimized by the JIT using runtime profiling information.</p></div>
+  </div>
+  <div class="explain">
+    <h3>What is happening?</h3>
+    <ol>
+      <li>The JVM starts executing bytecode for loaded methods.</li>
+      <li>Runtime profiling observes which methods and branches are frequently used.</li>
+      <li>Frequently executed paths become candidates for JIT compilation.</li>
+      <li>The JIT can apply optimizations such as method inlining and produce native machine code.</li>
+      <li>The runtime can use optimized code for subsequent execution. Implementations may de-optimize if assumptions become invalid.</li>
+    </ol>
+    <div class="callout"><strong>Interview line:</strong> “JIT compilation uses runtime profiling to compile hot bytecode paths into optimized native code, improving performance for code that executes frequently.”</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="flow4-title">
+  <span class="tag">FLOW 4</span>
+  <h2 id="flow4-title">JDK, JVM and the developer toolchain</h2>
+  <p>This diagram separates the developer tools from the runtime responsibilities. JDK and JVM are related, but they are not interchangeable terms.</p>
+  <div class="flow" aria-label="Developer uses JDK tools javac and java, compiler creates class files, Java launcher invokes JVM">
+    <div class="step blue" style="--i:0"><strong>Developer</strong><small>Writes source code</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step cyan" style="--i:1"><strong>JDK tools</strong><small>javac · java · jshell · javap</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step violet" style="--i:2"><strong>Class files</strong><small>Compiled bytecode</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step green" style="--i:3"><strong>JVM runtime</strong><small>Loads and executes classes</small></div>
+  </div>
+  <div class="explain">
+    <h3>Tool responsibilities</h3>
+    <ol>
+      <li><strong>JDK:</strong> Development distribution containing tools and runtime components.</li>
+      <li><strong><code>javac</code>:</strong> Converts source code into class files.</li>
+      <li><strong><code>java</code>:</strong> Launches an application on the Java runtime.</li>
+      <li><strong><code>jshell</code>:</strong> Provides an interactive Java shell for learning and experimentation.</li>
+      <li><strong><code>javap</code>:</strong> Inspects class files and disassembles bytecode.</li>
+      <li><strong>JVM:</strong> Executes class files and manages runtime services.</li>
+    </ol>
+    <div class="callout"><strong>Terminology note:</strong> JRE is the traditional term for a runtime package containing a JVM and libraries. Modern JDK distributions commonly bundle the runtime components instead of requiring a separately installed JRE.</div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Chapter 1 revision sequence:</strong> Source → javac → class file → loading → linking → initialization → JVM execution → interpretation and/or JIT compilation.</p>
+  <p>For the static GitHub-rendered diagrams, see <code>flow-diagrams.md</code> in this folder. This animated HTML file is self-contained and can be opened locally in any modern browser.</p>
+</footer>
+</main>
+<script>
+  document.getElementById("replay").addEventListener("click", function () {
+    const steps = document.querySelectorAll(".step, .arrow span");
+    steps.forEach(function (element) {
+      element.style.animation = "none";
+    });
+    void document.body.offsetHeight;
+    steps.forEach(function (element) {
+      element.style.animation = "";
+    });
+  });
+</script>
+</body>
+</html>
