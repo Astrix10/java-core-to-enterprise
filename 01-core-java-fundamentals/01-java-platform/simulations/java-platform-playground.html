@@ -11,6 +11,9 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(84,90,255,.22),transparent 32%),radial-gradient(ellipse at 90% 14%,rgba(0,218,220,.12),transparent 28%),var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 [data-theme="light"]{color-scheme:light;--bg:#f3f6ff;--surface:#fff;--surface2:#edf1ff;--line:#d5ddf2;--ink:#17223d;--muted:#52617e;--cyan:#008f9a;--blue:#3569df;--violet:#7142c8;--pink:#c33186;--amber:#a85c00;--green:#087c50;--danger:#bb334c;--shadow:0 18px 55px rgba(36,60,120,.12);background:radial-gradient(ellipse at 10% 0%,rgba(118,130,255,.17),transparent 35%),radial-gradient(ellipse at 95% 5%,rgba(0,190,195,.1),transparent 30%),var(--bg)}
+
+[data-theme="aurora"]{color-scheme:dark;--bg:#06191c;--surface:#0c2529;--surface2:#12353a;--line:#24545a;--ink:#eafff8;--muted:#a5cbc4;--cyan:#56f0c8;--blue:#63d9ef;--violet:#9ee27d;--pink:#ff9fb3;--amber:#ffd36d;--green:#78efad;--danger:#ff859b;--shadow:0 22px 70px rgba(0,0,0,.3);background:radial-gradient(ellipse at 8% 0%,rgba(35,222,177,.19),transparent 34%),radial-gradient(ellipse at 90% 18%,rgba(104,217,239,.16),transparent 30%),var(--bg)}
+[data-theme="sunset"]{color-scheme:dark;--bg:#1b0c1c;--surface:#28132b;--surface2:#3b1d3b;--line:#63365d;--ink:#fff0ed;--muted:#d8b5c9;--cyan:#ffb86c;--blue:#ff8b72;--violet:#d99cff;--pink:#ff70a6;--amber:#ffe08a;--green:#b7e58d;--danger:#ff7c8f;--shadow:0 22px 70px rgba(0,0,0,.32);background:radial-gradient(ellipse at 8% 0%,rgba(255,103,127,.2),transparent 34%),radial-gradient(ellipse at 90% 18%,rgba(190,105,255,.16),transparent 30%),var(--bg)}
 button,input{font:inherit}
 button{cursor:pointer}
 a{color:var(--cyan)}
@@ -114,7 +117,7 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none}
 <div class="shell">
 <header class="topline">
   <div class="brand"><span class="brandmark">J</span><span>JAVA ENGINEERING LAB <span style="color:var(--muted);font-weight:500">/ CHAPTER 01</span></span></div>
-  <div class="top-actions"><button class="ghost" id="themeToggle" type="button" aria-label="Toggle colour theme">☼ Theme</button></div>
+  <div class="top-actions"><button class="ghost" id="themeToggle" type="button" aria-label="Change colour theme (currently Nebula)">✦ Theme: Nebula</button></div>
 </header>
 
 <section class="hero">
@@ -230,9 +233,13 @@ button:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none}
   // Theme toggle: all palette values are defined in CSS custom properties.
   $("themeToggle").addEventListener("click", function(){
     const root = document.documentElement;
-    const next = root.dataset.theme === "nebula" ? "light" : "nebula";
+    const themes = ["nebula", "aurora", "sunset", "light"];
+    const labels = { nebula: "Nebula", aurora: "Aurora", sunset: "Sunset", light: "Light" };
+    const currentIndex = themes.indexOf(root.dataset.theme);
+    const next = themes[(currentIndex + 1) % themes.length];
     root.dataset.theme = next;
-    this.textContent = next === "nebula" ? "☼ Theme" : "☾ Theme";
+    this.textContent = "✦ Theme: " + labels[next];
+    this.setAttribute("aria-label", "Change colour theme (currently " + labels[next] + ")");
   });
 
   // Simulation tab navigation.
