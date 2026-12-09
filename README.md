@@ -62,7 +62,7 @@ See [ROADMAP.md](ROADMAP.md) for the ordered curriculum and [PROGRESS.md](PROGRE
 
 ## Start here
 
-Begin with [Chapter 1 — Java Platform and Program Execution](01-core-java-fundamentals/01-java-platform/README.md). It contains detailed theory, internal workings, runnable Java programs, 50 questions, 50 interview-ready spoken answers, exercise solutions, and animated flow diagrams.
+Begin with [Chapter 1 — Java Platform and Program Execution](01-core-java-fundamentals/01-java-platform/README.md). It contains detailed theory, runnable Java labs, 50 questions, 50 interview-ready answers, exercise solutions, animated diagrams, and a [colourful interactive Java Platform Playground](01-core-java-fundamentals/01-java-platform/simulations/java-platform-playground.html).
 
 ## Standard chapter structure
 
