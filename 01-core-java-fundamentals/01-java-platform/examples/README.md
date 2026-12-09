@@ -31,6 +31,17 @@ Explore the [Java Platform Playground](../simulations/java-platform-playground.h
 | 5 | [Bytecode inspection](05-bytecode-inspection/README.md) | Class files, javap, bytecode instructions and class metadata |
 | 6 | [Runtime failure](06-runtime-failure/README.md) | Difference between successful compilation and a failure during execution |
 | 7 | [Java release compatibility](07-java-release-compatibility/README.md) | Compiler JDK, release target, class-file major version and runtime compatibility |
+| 7 | [Java release compatibility](07-java-release-compatibility/README.md) | Compiler JDK, release target, class-file major version and runtime compatibility |
+
+## Verify all labs at once
+
+From PowerShell, run the included verifier:
+
+```powershell
+.\\verify-all-examples.ps1
+```
+
+It compiles each lab into a temporary output directory with the Java 21 release target, checks expected output (including the deliberate runtime exception), inspects bytecode for Lab 5, and removes temporary files when finished. It requires a JDK whose javac supports `--release 21`.
 
 ## Recommended workflow
 
