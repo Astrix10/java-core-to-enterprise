@@ -1,33 +1,69 @@
-# Java Platform and Program Execution
+# Chapter 1 — Java Platform and Program Execution
 
 **Stage:** Core Java fundamentals  
 **Prerequisites:** None  
-**Baseline:** Java 21
+**Learning baseline:** Java 21 LTS
 
 ## Learning objectives
+
 By the end of this chapter, you should be able to:
-- Distinguish the JDK, JVM, compiler, and runtime libraries.
-- Explain how Java source code becomes executable class-file bytecode.
-- Compile and launch a program using IntelliJ IDEA and the command line.
-- Explain the roles of class loading, linking, initialization, and execution at a high level.
-- Inspect class-file bytecode using `javap`.
+- Distinguish the JDK, JVM, compiler, launcher, and runtime libraries.
+- Explain how Java source code becomes JVM class-file bytecode.
+- Describe class loading, linking, verification, preparation, resolution, initialization, and execution.
+- Explain interpretation and JIT compilation at a high level.
+- Compile, launch, and inspect a Java program using JDK tools.
+- Explain Java portability and runtime/class-file compatibility.
+- Answer common Java platform questions clearly in an interview.
 
-## Chapter contents
-- [Theory](theory.md)
-- [Internal working](internal-working.md)
-- [Runnable example](examples/Main.java)
-- [Beginner questions](questions/beginner.md)
-- [Intermediate questions](questions/intermediate.md)
-- [Advanced questions](questions/advanced.md)
-- [Output-based questions](questions/output-based.md)
-- [Scenario questions](questions/scenario-based.md)
-- [Answers and explanations](questions/answers-and-explanations.md)
-- [Exercises](exercises/questions.md)
-- [Interview preparation](interview-preparation.md)
+## Study order
 
-## Practical checklist
-- [ ] Verify `java`, `javac`, and `jshell`.
-- [ ] Compile and execute the example.
-- [ ] Inspect the generated class file with `javap -c Main`.
-- [ ] Attempt all question sets before opening the answers.
-- [ ] Complete the exercises.
+1. Read [theory](theory.md) from beginning to end.
+2. Read [internal working](internal-working.md) and trace the class lifecycle.
+3. Open [animated flow diagrams](diagrams/animated-flow-diagrams.html) in a modern browser. Use the replay control to watch the flows again.
+4. Review the [static Mermaid diagrams and explanations](diagrams/flow-diagrams.md) on GitHub.
+5. Run [Main.java](examples/Main.java) and [CommandLineArguments.java](examples/CommandLineArguments.java).
+6. Attempt all [50 questions](questions/README.md) before viewing answers.
+7. Practise the [interview-ready answers](questions/interview-ready-answers.md) aloud.
+8. Complete the [eight exercises](exercises/questions.md) and compare with the [reference solutions](exercises/solutions/README.md).
+
+## Chapter materials
+
+| Material | Purpose |
+|---|---|
+| [Theory](theory.md) | Concepts, definitions, compilation workflow and commands |
+| [Internal working](internal-working.md) | Class loading, linking, initialization and execution details |
+| [Animated diagrams](diagrams/animated-flow-diagrams.html) | Browser-based step animations |
+| [Static diagrams](diagrams/flow-diagrams.md) | GitHub-rendered Mermaid versions and explanations |
+| [Runnable examples](examples/) | Complete Java source files with Javadoc |
+| [Question index](questions/README.md) | All five question levels and answer resources |
+| [Answer explanations](questions/answers-and-explanations.md) | Technical answers with reasoning |
+| [Interview-ready answers](questions/interview-ready-answers.md) | 50 speak-aloud interview answers |
+| [Exercises](exercises/questions.md) | Eight practical tasks |
+| [Exercise solutions](exercises/solutions/README.md) | Reference implementations and command walkthroughs |
+| [Interview preparation](interview-preparation.md) | Revision strategy and common follow-ups |
+
+## Question bank
+
+The chapter contains **50 questions**:
+- 10 beginner
+- 10 intermediate
+- 10 advanced
+- 10 output-based
+- 10 scenario-based
+
+Each question has a corresponding answer in the answer resources. Questions and answers are intentionally separate so you can practise recall first.
+
+## Completion checklist
+
+- [ ] Explain JDK, JVM, JRE/runtime terminology without notes.
+- [ ] Draw the source-to-execution lifecycle from memory.
+- [ ] Explain loading, linking, and initialization accurately.
+- [ ] Explain interpreter and JIT roles without claiming every JVM works identically.
+- [ ] Compile and run both examples from PowerShell.
+- [ ] Inspect bytecode using `javap -c`.
+- [ ] Attempt all 50 questions.
+- [ ] Practise all 50 interview answers aloud.
+- [ ] Complete all eight exercises.
+- [ ] Pass the chapter assessment in the learning session.
+
+**Do not move to Chapter 2 until this checklist and the assessment are complete.**
