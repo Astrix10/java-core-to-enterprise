@@ -6,8 +6,8 @@ The first stage establishes the language and platform basics. Complete these cha
 
 1. [Java Platform and Program Execution](01-java-platform/README.md)
    - JDK, JVM, compiler, bytecode, class-file lifecycle
-   - Four animated execution flows and static Mermaid diagrams
-   - 50 questions, 50 interview-ready answers, eight exercises and reference solutions
+   - Six animated execution flows and static Mermaid diagrams
+   - 50 questions, 50 interview-ready answers, seven coding labs, eight exercises, and colourful interactive simulations
 
 ## Recommended order
 
