@@ -17,7 +17,7 @@ By the end of this chapter, you should be able to:
 
 ## Visual playground
 
-Start with the [Java Platform Playground](simulations/java-platform-playground.html). It includes four colourful, interactive simulations with step controls and a light/dark theme:
+Start with the [Java Platform Playground](simulations/java-platform-playground.html). It includes four colourful, interactive simulations with step controls and four colour palettes: Nebula, Aurora, Sunset, and Light:
 
 1. **Compile and run:** source file → compiler → class file → JVM.
 2. **Class lifecycle:** loading → linking → initialization, with a static-field value inspector.
@@ -43,7 +43,7 @@ These are explanatory models, not live JVM instrumentation. For best results, op
 |---|---|
 | [Theory](theory.md) | Concepts, definitions, compilation workflow and commands |
 | [Internal working](internal-working.md) | Class loading, linking, initialization and execution details |
-| [Interactive playground](simulations/java-platform-playground.html) | Four simulations with controls and theme toggle |
+| [Interactive playground](simulations/java-platform-playground.html) | Four simulations with controls and four colour palettes |
 | [Playground guide](simulations/README.md) | How to open and use the simulations |
 | [Animated diagrams](diagrams/animated-flow-diagrams.html) | Six browser-based step animations |
 | [Static diagrams](diagrams/flow-diagrams.md) | GitHub-rendered Mermaid diagrams and explanations |
