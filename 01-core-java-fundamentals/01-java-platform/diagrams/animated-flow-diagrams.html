@@ -112,7 +112,7 @@
 <header>
   <span class="tag">JAVA ENGINEERING LAB · CHAPTER 1</span>
   <h1>How a Java Program Becomes an Executing Application</h1>
-  <p class="lead">Four animated flow diagrams explain the Java toolchain, the JVM class lifecycle, runtime execution, and the difference between development tools and runtime components. Each node highlights in sequence. Use the replay button to watch the flows again.</p>
+  <p class="lead">Six animated flow diagrams explain the Java toolchain, JVM class lifecycle, runtime execution, class-file structure, command-line argument flow, and the difference between development tools and runtime components. Each node highlights in sequence. Use the replay button to watch the flows again.</p>
   <div class="toolbar">
     <button type="button" id="replay">Replay all animations</button>
     <span class="hint">Animations repeat automatically. Reduced-motion preferences are respected.</span>
@@ -235,6 +235,62 @@
       <li><strong>JVM:</strong> Executes class files and manages runtime services.</li>
     </ol>
     <div class="callout"><strong>Terminology note:</strong> JRE is the traditional term for a runtime package containing a JVM and libraries. Modern JDK distributions commonly bundle the runtime components instead of requiring a separately installed JRE.</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="flow5-title">
+  <span class="tag">FLOW 5</span>
+  <h2 id="flow5-title">Inside a Java class file</h2>
+  <p>A class file is a structured binary format. This high-level flow follows its major sections in specification order.</p>
+  <div class="flow" aria-label="Class file major sections: header, constant pool, class metadata, fields, methods, attributes">
+    <div class="step blue" style="--i:0"><strong>1. Header</strong><small>Magic number and version</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step cyan" style="--i:1"><strong>2. Constant pool</strong><small>Symbolic constants and references</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step violet" style="--i:2"><strong>3. Class metadata</strong><small>Access flags, this/super, interfaces</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step amber" style="--i:3"><strong>4. Fields & methods</strong><small>Member declarations and method data</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step green" style="--i:4"><strong>5. Attributes</strong><small>Code, debug and other metadata</small></div>
+  </div>
+  <div class="explain">
+    <h3>How to understand each section</h3>
+    <ol>
+      <li><strong>Header:</strong> Begins with the class-file magic number <code>0xCAFEBABE</code>, followed by minor and major version values.</li>
+      <li><strong>Constant pool:</strong> Stores constants and symbolic information used by the class, such as class names, method names, descriptors, and string constants.</li>
+      <li><strong>Class metadata:</strong> Describes access flags, this class, its superclass, and implemented interfaces.</li>
+      <li><strong>Fields and methods:</strong> Describe declared fields and methods with access information, names, descriptors, and their own attributes.</li>
+      <li><strong>Attributes:</strong> Carry additional information. A concrete method's <code>Code</code> attribute contains its bytecode. Other attributes can describe exceptions, source file, line numbers, annotations, and more.</li>
+    </ol>
+    <div class="callout"><strong>Interview line:</strong> “A class file is not just a list of bytecode instructions. It is a structured binary containing version information, a constant pool, class/member metadata, and attributes such as method Code.”</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="flow6-title">
+  <span class="tag">FLOW 6</span>
+  <h2 id="flow6-title">How command-line arguments reach <code>main</code></h2>
+  <p>The launcher separates the class to execute from the arguments that the application receives.</p>
+  <div class="flow" aria-label="Java command contains launcher, class name and arguments; launcher loads class and passes arguments as strings to main">
+    <div class="step blue" style="--i:0"><strong>1. Command</strong><small>java Main alpha 21</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step cyan" style="--i:1"><strong>2. Launcher</strong><small>Finds class Main</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step violet" style="--i:2"><strong>3. JVM</strong><small>Loads and initializes class</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step amber" style="--i:3"><strong>4. main(args)</strong><small>Receives String[]</small></div>
+    <div class="arrow" aria-hidden="true"><span>→</span></div>
+    <div class="step green" style="--i:4"><strong>5. Application</strong><small>Processes supplied values</small></div>
+  </div>
+  <div class="explain">
+    <h3>Example: <code>java Main alpha 21</code></h3>
+    <ol>
+      <li><strong>Command:</strong> <code>java</code> is the launcher, <code>Main</code> is the class name, and <code>alpha</code> and <code>21</code> are arguments.</li>
+      <li><strong>Class lookup:</strong> The launcher locates <code>Main</code> using the configured classpath or module context.</li>
+      <li><strong>Runtime setup:</strong> The JVM loads and prepares the class for execution, then invokes the recognized main method.</li>
+      <li><strong>Argument array:</strong> The method receives <code>args[0] = "alpha"</code> and <code>args[1] = "21"</code>. Both are strings.</li>
+      <li><strong>Application logic:</strong> The program must parse and validate values such as <code>"21"</code> before treating them as integers.</li>
+    </ol>
+    <div class="callout"><strong>Important:</strong> Command-line argument positions are zero-based. Accessing a missing position causes an <code>ArrayIndexOutOfBoundsException</code>; parsing a non-numeric string with <code>Integer.parseInt</code> can cause a <code>NumberFormatException</code>.</div>
   </div>
 </section>
 
