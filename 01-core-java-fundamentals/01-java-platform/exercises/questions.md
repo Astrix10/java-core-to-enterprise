@@ -1,30 +1,47 @@
 # Exercises — Java Platform and Program Execution
 
-Complete the theory first. Use a JDK terminal and IntelliJ IDEA. Keep your source in the `examples` folder or copy it into a temporary practice directory.
+Complete the theory and visual simulations first. Use a JDK terminal and IntelliJ IDEA. The practical labs are in [examples/README.md](../examples/README.md).
 
 ## Exercise 1 — First application
-Create a class named `Main` that prints an application banner and a startup message. Add class-level and method-level Javadoc.
+Run [Lab 1 — Hello World](../examples/01-hello-world/README.md). Modify its startup banner, add one more output line, then compile and execute it. Include Javadoc for the class and entry point.
 
 ## Exercise 2 — Compile and launch manually
-Compile the program with `javac Main.java`, then launch it using `java Main`. Record generated files and explain what each command does.
+Compile the Lab 1 source with the Java 21 release target and an output directory, then launch it with its fully qualified class name. Explain the purpose of the release target, output directory, and classpath.
 
 ## Exercise 3 — Inspect bytecode
-Run `javap -c Main`. Identify bytecode instructions associated with your print statements. Explain what you observe without trying to memorize every instruction.
+Run [Lab 5 — Bytecode Inspection](../examples/05-bytecode-inspection/README.md). Use both javap -c and javap -verbose. Identify the method descriptor, a few bytecode instructions, and the class-file major version.
 
 ## Exercise 4 — Command-line arguments
-Print the number of command-line arguments and then print each argument with its index. Test zero, one, and several arguments. Remember that values in `String[] args` are strings.
+Run [Lab 2 — Command-Line Arguments](../examples/02-command-line-arguments/README.md). Test zero, one, and several arguments, including a quoted argument containing a space. Explain why every argument is a string.
 
 ## Exercise 5 — Environment report
-Record `java --version`, `javac --version`, and `jshell --version`. Explain why the project should declare a consistent JDK baseline.
+Record java --version, javac --version, jshell --version, and javap --version. Explain which JDK your terminal is selecting and why the repository declares Java 21 as its baseline.
 
-## Exercise 6 — Class name and filename
-Create a public class named `ExpenseTracker`. Compile it and observe what happens when the source filename does not match the public top-level class name. Correct the filename and explain the rule.
+## Exercise 6 — Packages and classpath
+Run [Lab 3 — Packages and Classpath](../examples/03-packages-and-classpath/README.md). Draw the source tree and compiled output tree. Explain why the classpath must point to the root above the package directories.
 
-## Exercise 7 — Compiler versus launcher
-Intentionally introduce a syntax error. Run the compiler and record its diagnostic. Fix the error, compile again, then run the class. Explain why a compile-time error is different from a runtime exception.
+## Exercise 7 — Class initialization and runtime failure
+Run [Lab 4 — Class Initialization](../examples/04-class-initialization/README.md) and [Lab 6 — Runtime Failure](../examples/06-runtime-failure/README.md). Explain the order of static and instance initialization, then distinguish a compile-time diagnostic from an exception thrown during execution.
 
 ## Exercise 8 — Version compatibility investigation
-Using JDK tools available on your machine, inspect the class-file version. Research which Java runtime can execute that class-file version. Document the result and source used.
+Run [Lab 7 — Java Release Compatibility](../examples/07-java-release-compatibility/README.md). Compile with the Java 21 release target, inspect the class-file major version, and explain why a Java 26 JDK can compile for Java 21 without turning the runtime itself into Java 21.
 
 ## Reflection
-Write a short explanation, without looking at the notes, of how Java source code becomes an executing application.
+
+Without looking at notes, draw this sequence and explain each transition:
+
+    .java source
+       → javac
+       → .class file
+       → loading
+       → linking
+       → initialization
+       → JVM execution
+       → interpretation and/or JIT compilation
+
+## Submission checklist
+
+- [ ] Attach terminal output for compile and run commands.
+- [ ] Include javap output or the relevant extracted lines.
+- [ ] Include a drawing or explanation of the class lifecycle.
+- [ ] Answer the eight exercises in your own words.
