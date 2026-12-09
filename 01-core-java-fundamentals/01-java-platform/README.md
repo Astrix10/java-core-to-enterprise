@@ -19,7 +19,7 @@ By the end of this chapter, you should be able to:
 
 1. Read [theory](theory.md) from beginning to end.
 2. Read [internal working](internal-working.md) and trace the class lifecycle.
-3. Open [animated flow diagrams](diagrams/animated-flow-diagrams.html) in a modern browser. Use the replay control to watch the flows again.
+3. Open [six animated flow diagrams](diagrams/animated-flow-diagrams.html) in a modern browser. Use the replay control to watch the flows again.
 4. Review the [static Mermaid diagrams and explanations](diagrams/flow-diagrams.md) on GitHub.
 5. Run [Main.java](examples/Main.java) and [CommandLineArguments.java](examples/CommandLineArguments.java).
 6. Attempt all [50 questions](questions/README.md) before viewing answers.
