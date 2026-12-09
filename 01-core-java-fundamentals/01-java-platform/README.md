@@ -15,11 +15,22 @@ By the end of this chapter, you should be able to:
 - Explain Java portability and runtime/class-file compatibility.
 - Answer common Java platform questions clearly in an interview.
 
+## Visual playground
+
+Start with the [Java Platform Playground](simulations/java-platform-playground.html). It includes four colourful, interactive simulations with step controls and a light/dark theme:
+
+1. Compile and run: source file → compiler → class file → JVM.
+2. Class lifecycle: loading → linking → initialization, with a static-field value inspector.
+3. JVM execution: repeated invocations, interpreter path, and an illustrative JIT hot-code threshold.
+4. Command-line arguments: edit a launch command and inspect the resulting `String[] args`.
+
+These are explanatory models, not live JVM instrumentation. Use the [animated flow diagrams](diagrams/animated-flow-diagrams.html) as a guided visual overview and the [static Mermaid diagrams](diagrams/flow-diagrams.md) as GitHub-readable references.
+
 ## Study order
 
 1. Read [theory](theory.md) from beginning to end.
 2. Read [internal working](internal-working.md) and trace the class lifecycle.
-3. Open [six animated flow diagrams](diagrams/animated-flow-diagrams.html) in a modern browser. Use the replay control to watch the flows again.
+3. Explore the [Java Platform Playground](simulations/java-platform-playground.html), then open the [six animated flow diagrams](diagrams/animated-flow-diagrams.html) in a modern browser.
 4. Review the [static Mermaid diagrams and explanations](diagrams/flow-diagrams.md) on GitHub.
 5. Run [Main.java](examples/Main.java) and [CommandLineArguments.java](examples/CommandLineArguments.java).
 6. Attempt all [50 questions](questions/README.md) before viewing answers.
@@ -32,7 +43,8 @@ By the end of this chapter, you should be able to:
 |---|---|
 | [Theory](theory.md) | Concepts, definitions, compilation workflow and commands |
 | [Internal working](internal-working.md) | Class loading, linking, initialization and execution details |
-| [Animated diagrams](diagrams/animated-flow-diagrams.html) | Browser-based step animations |
+| [Interactive playground](simulations/java-platform-playground.html) | Four simulations with controls and theme toggle |
+| [Animated diagrams](diagrams/animated-flow-diagrams.html) | Six browser-based step animations |
 | [Static diagrams](diagrams/flow-diagrams.md) | GitHub-rendered Mermaid versions and explanations |
 | [Runnable examples](examples/) | Complete Java source files with Javadoc |
 | [Question index](questions/README.md) | All five question levels and answer resources |
