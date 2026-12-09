@@ -60,6 +60,10 @@ The repository will explain the transition from legacy Java EE `javax.*` APIs to
 
 See [ROADMAP.md](ROADMAP.md) for the ordered curriculum and [PROGRESS.md](PROGRESS.md) for tracking.
 
+## Start here
+
+Begin with [Chapter 1 — Java Platform and Program Execution](01-core-java-fundamentals/01-java-platform/README.md). It contains detailed theory, internal workings, runnable Java programs, 50 questions, 50 interview-ready spoken answers, exercise solutions, and animated flow diagrams.
+
 ## Standard chapter structure
 
 ```text
