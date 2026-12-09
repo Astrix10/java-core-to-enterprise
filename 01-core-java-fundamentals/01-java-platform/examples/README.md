@@ -32,6 +32,7 @@ Explore the [Java Platform Playground](../simulations/java-platform-playground.h
 | 6 | [Runtime failure](06-runtime-failure/README.md) | Difference between successful compilation and a failure during execution |
 | 7 | [Java release compatibility](07-java-release-compatibility/README.md) | Compiler JDK, release target, class-file major version and runtime compatibility |
 | 7 | [Java release compatibility](07-java-release-compatibility/README.md) | Compiler JDK, release target, class-file major version and runtime compatibility |
+| 7 | [Java release compatibility](07-java-release-compatibility/README.md) | Compiler JDK, release target, class-file major version and runtime compatibility |
 
 ## Verify all labs at once
 
