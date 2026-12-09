@@ -60,3 +60,30 @@ flowchart LR
 ```
 
 **Explanation:** The JDK is the development distribution and provides tools. The compiler creates class files, the launcher starts the runtime, and the JVM executes the classes. JShell, Javap and Javadoc support interactive use, inspection and documentation generation.
+
+
+## 5. Major sections of a class file
+
+```mermaid
+flowchart TD
+    A["Class-file header<br/>Magic number and version"] --> B["Constant pool<br/>Constants and symbolic references"]
+    B --> C["Class metadata<br/>Access flags, this/super, interfaces"]
+    C --> D["Fields and methods<br/>Member declarations and descriptors"]
+    D --> E["Attributes<br/>Code, exceptions, debug and metadata"]
+```
+
+**Explanation:** The class file is a structured binary, not just raw bytecode. The header identifies the format and version. The constant pool stores constants and symbolic references. Class metadata identifies the type and its relationships. Field and method tables describe members. Attributes carry additional information; concrete method bytecode is stored in a method's `Code` attribute.
+
+## 6. Command-line arguments reaching `main`
+
+```mermaid
+flowchart LR
+    A["java Main alpha 21"] --> B["Java launcher"]
+    B --> C["Locate Main class"]
+    C --> D["JVM loads and initializes class"]
+    D --> E["Invoke main(String[] args)"]
+    E --> F["args[0] = \"alpha\""]
+    E --> G["args[1] = \"21\""]
+```
+
+**Explanation:** The launcher identifies the class to run and supplies the remaining command-line tokens as strings. In this example, `args[0]` is `"alpha"` and `args[1]` is `"21"`. The application must parse and validate numeric input itself.
