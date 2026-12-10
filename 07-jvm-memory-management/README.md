@@ -1,16 +1,30 @@
-# Jvm Memory Management
+# JVM Architecture, Memory Management and Garbage Collection
 
-JVM architecture, class loading, runtime memory areas, garbage collection, JIT compilation, and diagnostics.
+**Baseline:** Java 21 LTS. **Prerequisites:** Java platform, OOP and concurrency fundamentals.
 
-## Chapter organisation
-Each topic folder will contain:
-- `theory.md` — detailed explanations, syntax, and examples.
-- `internal-working.md` — runtime behaviour and implementation details.
-- `examples/` — complete runnable Java programs with Javadoc.
-- `diagrams/` — explanatory diagrams where useful.
-- `questions/` — beginner, intermediate, advanced, output-based, and scenario-based questions.
-- `questions/answers-and-explanations.md` — detailed answers, kept separate from questions.
-- `exercises/` — guided and independent coding practice.
-- `interview-preparation.md` — interview-ready explanations.
+## Learning outcomes
+- Explain class loading, linking and initialization.
+- Distinguish JVM runtime data areas and per-thread versus shared memory.
+- Explain object reachability, GC roots and reference strengths.
+- Compare garbage-collection strategies conceptually.
+- Understand JIT compilation and deoptimization.
+- Use JVM diagnostic tools and interpret heap/GC evidence.
 
-Use [the chapter template](../docs/CHAPTER-TEMPLATE.md) as the documentation standard.
+## Study sequence
+1. Read [theory](theory.md) and [runtime internals](internal-working.md).
+2. Review [memory and class lifecycle diagrams](diagrams/flow-diagrams.md).
+3. Run the [JVM diagnostic lab](examples/README.md).
+4. Attempt [questions](questions/questions.md), then inspect [explained answers](questions/answers-and-explanations.md).
+5. Complete [exercises](exercises/questions.md) and [solution guidance](exercises/solutions/README.md).
+6. Practise [interview explanations](interview-preparation.md).
+
+## Tooling
+The examples use the JDK. For investigation, learn jcmd, jstack, jmap, jfr and GC logging. Tool availability and options depend on JDK distribution and runtime environment.
+
+## Completion checklist
+- [ ] Explain load, link and initialize.
+- [ ] Distinguish heap, thread stacks, PC registers and method-area concepts.
+- [ ] Identify common GC roots and reachability states.
+- [ ] Explain why System.gc is only a request/hint.
+- [ ] Compare throughput, pause time and footprint goals.
+- [ ] Collect evidence before proposing a memory fix.
