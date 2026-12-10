@@ -24,13 +24,13 @@ public final class ConcurrencyDemo {
      * @param args unused command-line arguments
      * @throws InterruptedException if the main thread is interrupted
      */
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws InterruptedException, java.util.concurrent.ExecutionException {
         demonstrateAtomicUpdates();
         demonstrateCompletableFuture();
         demonstrateVirtualThreads();
     }
 
-    private static void demonstrateAtomicUpdates() throws InterruptedException {
+    private static void demonstrateAtomicUpdates() throws InterruptedException, java.util.concurrent.ExecutionException {
         AtomicInteger completed = new AtomicInteger();
         CountDownLatch gate = new CountDownLatch(1);
         List<Future<?>> tasks = new ArrayList<>();
@@ -65,7 +65,7 @@ public final class ConcurrencyDemo {
         System.out.println("Composed result: " + greeting.join());
     }
 
-    private static void demonstrateVirtualThreads() throws InterruptedException {
+    private static void demonstrateVirtualThreads() throws InterruptedException, java.util.concurrent.ExecutionException {
         List<Future<String>> results = new ArrayList<>();
 
         try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
