@@ -25,3 +25,7 @@
 - [ ] Use executors with explicit lifecycle and overload behaviour.
 - [ ] Preserve interruption and define cancellation.
 - [ ] Explain virtual-thread strengths and limitations.
+
+## Interactive lab
+
+[Interactive Concurrency Schedule Playground](simulations/concurrency-schedule-playground.html) — use this browser-based simulation alongside the theory and practical Java examples.
