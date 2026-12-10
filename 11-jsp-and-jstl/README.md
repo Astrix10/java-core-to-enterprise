@@ -1,16 +1,31 @@
-# Jsp And Jstl
+# Jakarta Server Pages (JSP) and JSTL
 
-JSP lifecycle, translation, directives, implicit objects, Expression Language, JSTL, and custom tags.
+**Baseline:** Java 21 LTS. **API target:** Jakarta Pages 4.0 / Jakarta EE 11, with Jakarta Standard Tag Library 3.x.
 
-## Chapter organisation
-Each topic folder will contain:
-- `theory.md` — detailed explanations, syntax, and examples.
-- `internal-working.md` — runtime behaviour and implementation details.
-- `examples/` — complete runnable Java programs with Javadoc.
-- `diagrams/` — explanatory diagrams where useful.
-- `questions/` — beginner, intermediate, advanced, output-based, and scenario-based questions.
-- `questions/answers-and-explanations.md` — detailed answers, kept separate from questions.
-- `exercises/` — guided and independent coding practice.
-- `interview-preparation.md` — interview-ready explanations.
+JSP is a server-side view technology. This chapter focuses on how JSP is translated into servlet code and how Expression Language and JSTL keep presentation separate from Java application logic.
 
-Use [the chapter template](../docs/CHAPTER-TEMPLATE.md) as the documentation standard.
+## Learning outcomes
+- Explain JSP translation, compilation and execution lifecycle.
+- Distinguish directives, declarations, scriptlets and expressions.
+- Use Expression Language (EL) to access scoped values safely.
+- Use JSTL core and formatting tags for view logic.
+- Explain implicit objects and page/request/session/application scope.
+- Build views without embedding business logic in JSP scriptlets.
+
+## Study sequence
+1. Read [theory](theory.md) and [translation internals](internal-working.md).
+2. Review [JSP lifecycle diagrams](diagrams/flow-diagrams.md).
+3. Inspect the [JSP view lab](examples/README.md).
+4. Attempt [questions](questions/questions.md), then review [answers](questions/answers-and-explanations.md).
+5. Complete [exercises](exercises/questions.md) and [solution guidance](exercises/solutions/README.md).
+6. Practise [interview explanations](interview-preparation.md).
+
+## Version note
+Jakarta Pages 4.0 belongs to the Jakarta EE 11 generation. JSTL's Jakarta tag namespace uses URIs such as jakarta.tags.core. Older Java EE JSP/JSTL tutorials commonly use javax.* packages and legacy tag-library URIs; do not mix examples without a deliberate migration.
+
+## Completion checklist
+- [ ] Explain how JSP becomes a servlet.
+- [ ] Use EL instead of scriptlets for view expressions.
+- [ ] Use JSTL for conditional and repeated rendering.
+- [ ] Understand scope and implicit objects.
+- [ ] Keep business logic in Java components, not JSP pages.
