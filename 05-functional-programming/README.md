@@ -27,3 +27,7 @@ This chapter teaches Java's functional programming model: behaviour as values, d
 - [ ] Use reduce and collect appropriately.
 - [ ] Avoid side effects in stream pipelines.
 - [ ] Explain parallel-stream ordering and performance trade-offs.
+
+## Interactive lab
+
+[Interactive Stream Pipeline Playground](simulations/stream-pipeline-playground.html) — use this browser-based simulation alongside the theory and practical Java examples.
