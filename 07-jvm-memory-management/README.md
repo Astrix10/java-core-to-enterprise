@@ -28,3 +28,7 @@ The examples use the JDK. For investigation, learn jcmd, jstack, jmap, jfr and G
 - [ ] Explain why System.gc is only a request/hint.
 - [ ] Compare throughput, pause time and footprint goals.
 - [ ] Collect evidence before proposing a memory fix.
+
+## Interactive lab
+
+[Interactive Object Reachability Playground](simulations/reachability-playground.html) — use this browser-based simulation alongside the theory and practical Java examples.
