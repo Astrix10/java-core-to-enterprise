@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope"
+               xmlns:g="https://services.astrix.example/soap">
+    <soap:Header/>
+    <soap:Body>
+        <g:greet>
+            <g:name>Ada Lovelace</g:name>
+        </g:greet>
+    </soap:Body>
+</soap:Envelope>
