@@ -39,3 +39,7 @@ Complexity depends on implementation, data distribution and operation. Treat ave
 - [ ] Distinguish fail-fast behaviour from thread safety.
 - [ ] Use Comparator and Comparable correctly.
 - [ ] Select immutable or concurrent collections deliberately.
+
+## Interactive lab
+
+[Interactive Collections Playground](simulations/collections-playground.html) — use this browser-based simulation alongside the theory and practical Java examples.
