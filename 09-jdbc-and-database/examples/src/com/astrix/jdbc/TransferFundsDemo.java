@@ -36,42 +36,55 @@ public final class TransferFundsDemo {
         if (sourceId.equals(destinationId)) {
             throw new IllegalArgumentException("source and destination must differ");
         }
-        if (amount.signum() <= 0 || amount.scale() > 2) {
+        if (amount.signum() <= 0 || amount.stripTrailingZeros().scale() > 2) {
             throw new IllegalArgumentException("amount must be positive with at most two decimal places");
         }
 
         boolean originalAutoCommit = connection.getAutoCommit();
+        if (!originalAutoCommit) {
+            throw new SQLException("transfer requires an auto-commit connection so it can own the transaction");
+        }
         int originalIsolation = connection.getTransactionIsolation();
+        boolean transactionResolved = false;
 
         try {
             connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
             connection.setAutoCommit(false);
 
-            // Lock both rows in deterministic key order to reduce deadlock risk.
-            String firstId = sourceId.compareTo(destinationId) < 0 ? sourceId : destinationId;
-            String secondId = sourceId.compareTo(destinationId) < 0 ? destinationId : sourceId;
-            BigDecimal sourceBalance = lockAndReadBalance(connection, firstId);
-            lockAndReadBalance(connection, secondId);
-
-            if (sourceBalance.compareTo(amount) < 0) {
-                throw new SQLException("Insufficient funds for account " + sourceId, "P0001");
-            }
-
-            updateBalance(connection, sourceId, amount.negate());
-            updateBalance(connection, destinationId, amount);
-            connection.commit();
-        } catch (SQLException | RuntimeException failure) {
             try {
-                connection.rollback();
-            } catch (SQLException rollbackFailure) {
-                failure.addSuppressed(rollbackFailure);
+                // Lock both rows in deterministic key order to reduce deadlock risk.
+                String firstId = sourceId.compareTo(destinationId) < 0 ? sourceId : destinationId;
+                String secondId = sourceId.compareTo(destinationId) < 0 ? destinationId : sourceId;
+                BigDecimal firstBalance = lockAndReadBalance(connection, firstId);
+                BigDecimal secondBalance = lockAndReadBalance(connection, secondId);
+                BigDecimal sourceBalance = sourceId.equals(firstId) ? firstBalance : secondBalance;
+
+                if (sourceBalance.compareTo(amount) < 0) {
+                    throw new SQLException("Insufficient funds for account " + sourceId, "P0001");
+                }
+
+                updateBalance(connection, sourceId, amount.negate());
+                updateBalance(connection, destinationId, amount);
+                connection.commit();
+                transactionResolved = true;
+            } catch (SQLException | RuntimeException failure) {
+                try {
+                    connection.rollback();
+                    transactionResolved = true;
+                } catch (SQLException rollbackFailure) {
+                    failure.addSuppressed(rollbackFailure);
+                }
+                throw failure;
             }
-            throw failure;
         } finally {
             try {
                 connection.setTransactionIsolation(originalIsolation);
             } finally {
-                connection.setAutoCommit(originalAutoCommit);
+                // Never turn auto-commit back on if rollback failed: doing so
+                // could implicitly commit an unresolved transaction.
+                if (transactionResolved) {
+                    connection.setAutoCommit(originalAutoCommit);
+                }
             }
         }
     }
