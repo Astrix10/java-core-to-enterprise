@@ -24,8 +24,8 @@ jobs:
       - name: Compile JDK-only chapter examples
         run: bash 15-testing-and-deployment/scripts/verify-java-examples.sh
 
-  maven-tests:
-    name: Maven and JUnit lab
+  maven-verification:
+    name: Build Java and Jakarta API labs
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -36,5 +36,15 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Verify Maven sample
+      - name: Verify JUnit project
         run: mvn --batch-mode --no-transfer-progress -f 15-testing-and-deployment/examples/pom.xml clean verify
+      - name: Verify Servlet WAR
+        run: mvn --batch-mode --no-transfer-progress -f 10-servlets/pom.xml clean verify
+      - name: Verify JSP/JSTL WAR
+        run: mvn --batch-mode --no-transfer-progress -f 11-jsp-and-jstl/examples/pom.xml clean verify
+      - name: Verify Jakarta EE WAR API compilation
+        run: mvn --batch-mode --no-transfer-progress -f 12-j2ee-jakarta-ee/examples/pom.xml clean verify
+      - name: Verify Jakarta REST WAR
+        run: mvn --batch-mode --no-transfer-progress -f 13-web-services/examples/rest/pom.xml clean verify
+      - name: Verify Jakarta SOAP API compilation
+        run: mvn --batch-mode --no-transfer-progress -f 13-web-services/examples/soap/pom.xml clean verify
