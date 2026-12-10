@@ -25,3 +25,7 @@
 - [ ] Explain ByteBuffer position, limit and flip.
 - [ ] Compare blocking I/O and non-blocking selector models.
 - [ ] Explain basic TCP client/server resource lifecycle.
+
+## Interactive lab
+
+[Interactive ByteBuffer Playground](simulations/bytebuffer-playground.html) — use this browser-based simulation alongside the theory and practical Java examples.
