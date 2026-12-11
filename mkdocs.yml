@@ -5,13 +5,14 @@ repo_url: https://github.com/Astrix10/java-core-to-enterprise
 repo_name: Astrix10/java-core-to-enterprise
 edit_uri: edit/main/
 
-docs_dir: .
+docs_dir: docs
 site_dir: site
 use_directory_urls: true
 exclude_docs: |
   .github/
   .git/
   site/
+  docs/
   target/
   node_modules/
 
