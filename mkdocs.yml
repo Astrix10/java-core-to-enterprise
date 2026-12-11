@@ -1,0 +1,107 @@
+site_name: Java Core to Enterprise
+site_description: A structured, practical learning path from Core Java to Jakarta EE.
+site_url: https://astrix10.github.io/java-core-to-enterprise/
+repo_url: https://github.com/Astrix10/java-core-to-enterprise
+repo_name: Astrix10/java-core-to-enterprise
+edit_uri: edit/main/
+
+docs_dir: .
+site_dir: site
+use_directory_urls: true
+exclude_docs: |
+  .github/
+  .git/
+  site/
+  target/
+  node_modules/
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: purple
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      use_pygments: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Repository Guide: README.md
+  - Learning Roadmap: ROADMAP.md
+  - Progress Tracker: PROGRESS.md
+  - Core Java:
+      - Chapter 1 — Fundamentals: 01-core-java-fundamentals/README.md
+  - Object-Oriented Programming:
+      - Chapter 2 — OOP: 02-object-oriented-programming/README.md
+  - Advanced Core Java:
+      - Chapter 3 — Advanced Java: 03-advanced-core-java/README.md
+  - Collections Framework:
+      - Chapter 4 — Collections: 04-collections-framework/README.md
+  - Functional Java:
+      - Chapter 5 — Functional Programming: 05-functional-programming/README.md
+  - Multithreading & Concurrency:
+      - Chapter 6 — Concurrency: 06-multithreading-concurrency/README.md
+  - JVM & Memory Management:
+      - Chapter 7 — JVM: 07-jvm-memory-management/README.md
+  - Java I/O, NIO & Networking:
+      - Chapter 8 — I/O and Networking: 08-java-io-and-nio/README.md
+  - JDBC & Databases:
+      - Chapter 9 — JDBC: 09-jdbc-and-database/README.md
+  - Servlets:
+      - Chapter 10 — Servlets: 10-servlets/README.md
+  - JSP & JSTL:
+      - Chapter 11 — JSP and JSTL: 11-jsp-and-jstl/README.md
+  - Jakarta EE:
+      - Chapter 12 — Enterprise APIs: 12-j2ee-jakarta-ee/README.md
+  - Web Services:
+      - Chapter 13 — REST and SOAP: 13-web-services/README.md
+  - Java Web Security:
+      - Chapter 14 — Security: 14-java-web-security/README.md
+  - Testing & Deployment:
+      - Chapter 15 — Testing and Deployment: 15-testing-and-deployment/README.md
+  - Interview Preparation:
+      - Chapter 16 — Interview Preparation: 16-interview-preparation/README.md
