@@ -1,5 +1,7 @@
 # Java Core to Enterprise
 
+> **Published learning website:** [Open Java Core to Enterprise](https://astrix10.github.io/java-core-to-enterprise/)
+
 A structured learning repository for **Core Java, Advanced Java, JDBC, Servlets, JSP, and J2EE / Jakarta EE**.
 
 **Learning sequence:** Understand the theory → inspect internal workings → run complete examples → solve questions → complete exercises → build projects.
