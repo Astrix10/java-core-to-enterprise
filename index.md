@@ -1,6 +1,6 @@
 # Java Core to Enterprise
 
-A structured learning platform for mastering Java from the language fundamentals to enterprise Java APIs.
+A structured engineering curriculum for mastering Java — from language fundamentals and object-oriented design to JVM internals, concurrency, web technologies, and enterprise APIs.
 
 <div class="grid cards" markdown>
 
@@ -8,59 +8,62 @@ A structured learning platform for mastering Java from the language fundamentals
 
     ---
 
-    Follow a carefully ordered curriculum: understand the theory, explore internal workings, run complete examples, practise questions, and build projects.
+    A guided 16-chapter curriculum. Build foundations first, then progress into runtime internals, enterprise development, and engineering practice.
 
--   :material-code-braces:{ .lg .middle } **Work with real code**
+-   :material-code-braces:{ .lg .middle } **Understand the internals**
 
     ---
 
-    Study runnable Java examples, Maven labs, diagrams, practical exercises, and implementation notes.
+    Explore execution flows, diagrams, memory behaviour, concurrency, and detailed explanations — not just API syntax.
+
+-   :material-flask:{ .lg .middle } **Practise by building**
+
+    ---
+
+    Work through runnable examples, coding labs, exercises, debugging scenarios, and implementation-focused learning.
 
 -   :material-target:{ .lg .middle } **Prepare for interviews**
 
     ---
 
-    Practise conceptual, output-based, coding, debugging, and scenario-based questions with explanations.
-
--   :material-progress-check:{ .lg .middle } **Track your progress**
-
-    ---
-
-    Use the [learning roadmap](ROADMAP.md) and [progress tracker](PROGRESS.md) to keep your study structured.
+    Use question banks, explained answers, interview-ready explanations, mock interviews, and evaluation rubrics.
 
 </div>
 
-## The learning path
+## Curriculum map
 
-| Stage | Focus | What you will learn |
-|---|---|---|
-| 01–02 | Core Java | Java platform, syntax, OOP, SOLID |
-| 03–05 | Advanced Java | Language features, collections, generics, Streams |
-| 06–08 | Runtime & systems | Concurrency, JVM, memory, I/O, networking |
-| 09–11 | Java web foundations | JDBC, Servlets, JSP, JSTL |
-| 12–14 | Enterprise & services | Jakarta EE, REST, SOAP, web security |
-| 15–16 | Engineering practice | Testing, Maven, deployment, interview preparation |
+| Stage | Chapters | Focus |
+|---|---:|---|
+| Foundations | 01–02 | Java platform, language fundamentals, object-oriented programming |
+| Language mastery | 03–05 | Advanced Core Java, collections, functional programming |
+| Runtime engineering | 06–08 | Multithreading, JVM and memory, I/O, NIO and networking |
+| Data and web | 09–11 | JDBC, databases, Servlets, JSP and JSTL |
+| Enterprise | 12–14 | Jakarta EE, web services, Java web security |
+| Professional practice | 15–16 | Testing, deployment, interview preparation |
 
-## Start learning
+## Start here
 
-Begin with [Chapter 1 — Java Platform and Program Execution](01-core-java-fundamentals/01-java-platform/README.md).
+**[Chapter 01 — Java Platform and Program Execution](01-core-java-fundamentals/01-java-platform/README.md)**
 
-The first chapter includes detailed theory, runnable Java labs, interview questions and answers, exercises, diagrams, and an interactive Java Platform Playground.
+Start with the JDK, JVM, compiler, bytecode, class-file lifecycle, and JIT compilation. Then move into the internal execution flows, coding labs, exercises, and interview practice.
 
-## Learning method
+## How to use this platform
 
-1. Understand the concept and its purpose.
-2. Study how it works internally.
-3. Trace diagrams and execution flow.
-4. Run and modify the examples.
-5. Attempt questions before reading solutions.
-6. Complete exercises and practical projects.
-7. Update your [progress tracker](PROGRESS.md).
+1. Read the chapter overview and learning outcomes.
+2. Study the theory before looking at answers.
+3. Trace internal behaviour and diagrams.
+4. Run the examples and experiment with the code.
+5. Attempt the question bank independently.
+6. Complete the exercises and review the solution guidance.
+7. Practise explaining the concepts aloud.
+8. Record completion in the [Progress Tracker](PROGRESS.md).
 
-## Technology scope
+## Learning resources
 
-This platform focuses on Core Java, Advanced Java, JDBC, Servlets, JSP, and J2EE / Jakarta EE. Spring Framework, Spring Boot, frontend technologies, standalone DSA, and a separate system-design curriculum are intentionally outside this repository's scope.
+- [Learning Roadmap](ROADMAP.md)
+- [Progress Tracker](PROGRESS.md)
+- [Full source repository](https://github.com/Astrix10/java-core-to-enterprise)
 
 **Baseline:** Java 21 LTS · Maven · JUnit 5 · IntelliJ IDEA
 
-[Explore the repository on GitHub](https://github.com/Astrix10/java-core-to-enterprise){ .md-button .md-button--primary }
+> This curriculum is intentionally focused on Core Java and Enterprise Java. Spring Framework, Spring Boot, frontend technologies, standalone DSA, and a separate system-design curriculum are outside this repository's scope.
