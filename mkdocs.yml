@@ -1,10 +1,9 @@
 site_name: Java Core to Enterprise
-site_description: A structured, practical learning path from Core Java to Jakarta EE.
+site_description: A deep, chapter-by-chapter Java learning platform — from language fundamentals to enterprise engineering.
 site_url: https://astrix10.github.io/java-core-to-enterprise/
 repo_url: https://github.com/Astrix10/java-core-to-enterprise
 repo_name: Astrix10/java-core-to-enterprise
 edit_uri: edit/main/
-
 docs_dir: docs
 site_dir: site
 use_directory_urls: true
@@ -25,6 +24,8 @@ theme:
     - navigation.expand
     - navigation.top
     - navigation.footer
+    - navigation.indexes
+    - toc.follow
     - search.suggest
     - search.highlight
     - content.code.copy
@@ -33,20 +34,23 @@ theme:
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: indigo
-      accent: deep purple
+      accent: amber
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: deep purple
-      accent: purple
+      primary: indigo
+      accent: amber
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
   font:
-    text: Inter
+    text: Plus Jakarta Sans
     code: JetBrains Mono
+
+extra_css:
+  - stylesheets/portfolio-theme.css
 
 markdown_extensions:
   - admonition
@@ -71,38 +75,93 @@ plugins:
 
 nav:
   - Home: index.md
-  - Repository Guide: README.md
   - Learning Roadmap: ROADMAP.md
   - Progress Tracker: PROGRESS.md
-  - Core Java:
-      - Chapter 1 — Fundamentals: 01-core-java-fundamentals/README.md
-  - Object-Oriented Programming:
-      - Chapter 2 — OOP: 02-object-oriented-programming/README.md
-  - Advanced Core Java:
-      - Chapter 3 — Advanced Java: 03-advanced-core-java/README.md
-  - Collections Framework:
-      - Chapter 4 — Collections: 04-collections-framework/README.md
-  - Functional Java:
-      - Chapter 5 — Functional Programming: 05-functional-programming/README.md
-  - Multithreading & Concurrency:
-      - Chapter 6 — Concurrency: 06-multithreading-concurrency/README.md
-  - JVM & Memory Management:
-      - Chapter 7 — JVM: 07-jvm-memory-management/README.md
-  - Java I/O, NIO & Networking:
-      - Chapter 8 — I/O and Networking: 08-java-io-and-nio/README.md
-  - JDBC & Databases:
-      - Chapter 9 — JDBC: 09-jdbc-and-database/README.md
-  - Servlets:
-      - Chapter 10 — Servlets: 10-servlets/README.md
-  - JSP & JSTL:
-      - Chapter 11 — JSP and JSTL: 11-jsp-and-jstl/README.md
-  - Jakarta EE:
-      - Chapter 12 — Enterprise APIs: 12-j2ee-jakarta-ee/README.md
-  - Web Services:
-      - Chapter 13 — REST and SOAP: 13-web-services/README.md
-  - Java Web Security:
-      - Chapter 14 — Security: 14-java-web-security/README.md
-  - Testing & Deployment:
-      - Chapter 15 — Testing and Deployment: 15-testing-and-deployment/README.md
-  - Interview Preparation:
-      - Chapter 16 — Interview Preparation: 16-interview-preparation/README.md
+  - Curriculum:
+      - "01 · Core Java Fundamentals":
+          - Overview: 01-core-java-fundamentals/README.md
+          - Java Platform:
+              - Chapter guide: 01-core-java-fundamentals/01-java-platform/README.md
+              - Theory: 01-core-java-fundamentals/01-java-platform/theory.md
+              - Internal working: 01-core-java-fundamentals/01-java-platform/internal-working.md
+              - Interview preparation: 01-core-java-fundamentals/01-java-platform/interview-preparation.md
+      - "02 · Object-Oriented Programming":
+          - Overview: 02-object-oriented-programming/README.md
+          - Theory: 02-object-oriented-programming/theory.md
+          - Internal working: 02-object-oriented-programming/internal-working.md
+          - Interview preparation: 02-object-oriented-programming/interview-preparation.md
+      - "03 · Advanced Core Java":
+          - Overview: 03-advanced-core-java/README.md
+          - Theory: 03-advanced-core-java/theory.md
+          - Internal working: 03-advanced-core-java/internal-working.md
+          - Interview preparation: 03-advanced-core-java/interview-preparation.md
+      - "04 · Collections Framework":
+          - Overview: 04-collections-framework/README.md
+          - Theory: 04-collections-framework/theory.md
+          - Internal working: 04-collections-framework/internal-working.md
+          - Interview preparation: 04-collections-framework/interview-preparation.md
+      - "05 · Functional Programming":
+          - Overview: 05-functional-programming/README.md
+          - Theory: 05-functional-programming/theory.md
+          - Internal working: 05-functional-programming/internal-working.md
+          - Interview preparation: 05-functional-programming/interview-preparation.md
+      - "06 · Multithreading & Concurrency":
+          - Overview: 06-multithreading-concurrency/README.md
+          - Theory: 06-multithreading-concurrency/theory.md
+          - Internal working: 06-multithreading-concurrency/internal-working.md
+          - Interview preparation: 06-multithreading-concurrency/interview-preparation.md
+      - "07 · JVM & Memory Management":
+          - Overview: 07-jvm-memory-management/README.md
+          - Theory: 07-jvm-memory-management/theory.md
+          - Internal working: 07-jvm-memory-management/internal-working.md
+          - Interview preparation: 07-jvm-memory-management/interview-preparation.md
+      - "08 · Java I/O, NIO & Networking":
+          - Overview: 08-java-io-and-nio/README.md
+          - Theory: 08-java-io-and-nio/theory.md
+          - Internal working: 08-java-io-and-nio/internal-working.md
+          - Interview preparation: 08-java-io-and-nio/interview-preparation.md
+      - "09 · JDBC & Databases":
+          - Overview: 09-jdbc-and-database/README.md
+          - Theory: 09-jdbc-and-database/theory.md
+          - Internal working: 09-jdbc-and-database/internal-working.md
+          - Interview preparation: 09-jdbc-and-database/interview-preparation.md
+      - "10 · Servlets":
+          - Overview: 10-servlets/README.md
+          - Theory: 10-servlets/theory.md
+          - Internal working: 10-servlets/internal-working.md
+          - Interview preparation: 10-servlets/interview-preparation.md
+      - "11 · JSP & JSTL":
+          - Overview: 11-jsp-and-jstl/README.md
+          - Theory: 11-jsp-and-jstl/theory.md
+          - Internal working: 11-jsp-and-jstl/internal-working.md
+          - Interview preparation: 11-jsp-and-jstl/interview-preparation.md
+      - "12 · Jakarta EE":
+          - Overview: 12-j2ee-jakarta-ee/README.md
+          - Theory: 12-j2ee-jakarta-ee/theory.md
+          - Internal working: 12-j2ee-jakarta-ee/internal-working.md
+          - Interview preparation: 12-j2ee-jakarta-ee/interview-preparation.md
+      - "13 · Web Services":
+          - Overview: 13-web-services/README.md
+          - Theory: 13-web-services/theory.md
+          - Internal working: 13-web-services/internal-working.md
+          - Interview preparation: 13-web-services/interview-preparation.md
+      - "14 · Java Web Security":
+          - Overview: 14-java-web-security/README.md
+          - Theory: 14-java-web-security/theory.md
+          - Internal working: 14-java-web-security/internal-working.md
+          - Interview preparation: 14-java-web-security/interview-preparation.md
+      - "15 · Testing & Deployment":
+          - Overview: 15-testing-and-deployment/README.md
+          - Theory: 15-testing-and-deployment/theory.md
+          - Internal working: 15-testing-and-deployment/internal-working.md
+          - Interview preparation: 15-testing-and-deployment/interview-preparation.md
+      - "16 · Interview Preparation":
+          - Overview: 16-interview-preparation/README.md
+          - Core Java questions: 16-interview-preparation/core-java-questions.md
+          - Collections & functional questions: 16-interview-preparation/collections-functional-questions.md
+          - Concurrency & JVM questions: 16-interview-preparation/concurrency-jvm-questions.md
+          - I/O, JDBC & enterprise questions: 16-interview-preparation/io-jdbc-enterprise-questions.md
+          - Mock interviews: 16-interview-preparation/mock-interviews.md
+          - Interview method: 16-interview-preparation/interview-method.md
+          - Evaluation rubric: 16-interview-preparation/evaluation-rubric.md
+          - Debugging scenarios: 16-interview-preparation/debugging-scenarios.md
