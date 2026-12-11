@@ -32,6 +32,9 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare documentation source tree
+        run: rsync -a --exclude='.git/' --exclude='.github/' --exclude='docs/' --exclude='site/' --exclude='target/' --exclude='node_modules/' ./ docs/
+
       - name: Build documentation website
         run: mkdocs build --clean
 
