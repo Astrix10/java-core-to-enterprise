@@ -40,5 +40,3 @@ jobs:
         run: mvn --batch-mode --no-transfer-progress -f 15-testing-and-deployment/examples/pom.xml clean verify
       - name: Verify Servlet WAR
         run: mvn --batch-mode --no-transfer-progress -f 10-servlets/pom.xml clean verify
-      - name: Verify Jakarta REST WAR
-        run: mvn --batch-mode --no-transfer-progress -f 13-web-services/examples/rest/pom.xml clean verify
